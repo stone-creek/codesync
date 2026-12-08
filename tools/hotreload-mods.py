@@ -13,8 +13,8 @@ import urllib.request
 from pathlib import Path
 
 POLL_INTERVAL = 1  # seconds
-SERVER_GUIDS = ["C1A7AB-live-server", "D2BEEF-dev-server"]
-SERVER_ADDRESSES = ["https://stonecreek.pro", "http://localhost"]
+SERVER_GUIDS = ["D2BEEF-dev-server", "C1A7AB-live-server"]
+SERVER_ADDRESSES = ["http://localhost", "https://stonecreek.pro"]
 
 def ask(label, default=None):
     prompt = f"{label} [{default}]: " if default else f"{label}: "
@@ -81,12 +81,18 @@ def get_hashes(server, token):
 
 
 def local_hashes(watch_dir):
-    """Return {filename: md5 hex digest of contents}, hashed the same way as get_hashes."""
-    return {
-        p.name: hashlib.md5(p.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
-        for p in watch_dir.iterdir()
-        if p.is_file()
-    }
+    """Return {filename: md5 hex digest of contents}, hashed the same way as get_hashes.
+    .png images and any other files that aren't UTF-8 text are ignored."""
+    hashes = {}
+    for p in watch_dir.iterdir():
+        if not p.is_file() or p.suffix.lower() == ".png":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        hashes[p.name] = hashlib.md5(text.encode("utf-8")).hexdigest()
+    return hashes
 
 
 def on_change(watch_dir, server, token, changed):

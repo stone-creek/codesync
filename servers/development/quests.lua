@@ -23,6 +23,7 @@ QuestMod.InitializePlayer = function (player)
     end
 
     local notification_guid = Notifications.Create(player, {
+        guid = "quest.tutorial.water." .. player,
         message = "Get Water",
         description = "Get some water at the nearest well."
     --     hover_text = "Follow the blue arrow and talk to someone near the well, they should give you a bottle of water.",

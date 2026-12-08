@@ -30,6 +30,14 @@ end
 
 --=========================================================
 
+function IsTerrainWater(x, y)
+
+    return World.GetMapInfoAt(x,y).is_water
+
+end
+
+--=========================================================
+
 function TooCloseToPlayers(spawn_location)
 
     for pos = 1, Players.Count() do
@@ -105,7 +113,7 @@ Game.SubscribeTo(Events.OnEverySecond, function()
     
     if TooCloseToPlayers(spawn_location) or
         TooManyZombiesNearby(spawn_location) or
-        Game.IsWater(spawn_location.x, spawn_location.y) or
+        IsTerrainWater(spawn_location.x, spawn_location.y) or
         InsideProtecteAreas(spawn_location) then
 
         return

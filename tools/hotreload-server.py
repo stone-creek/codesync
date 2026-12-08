@@ -12,8 +12,9 @@ import urllib.request
 from pathlib import Path
 
 POLL_INTERVAL = 1  # seconds
-SERVER_GUIDS = ["C1A7AB-live-server", "D2BEEF-dev-server"]
-SERVER_ADDRESSES = ["https://stonecreek.pro", "http://localhost"]
+SERVER_GUIDS = ["D2BEEF-dev-server", "C1A7AB-live-server"]
+SERVER_ADDRESSES = ["http://localhost", "https://stonecreek.pro"] 
+SERVER_PROJDIRS = ["greyboxing", "development"]
 
 def ask(label, default=None):
     prompt = f"{label} [{default}]: " if default else f"{label}: "
@@ -122,7 +123,7 @@ def watch(watch_dir, server, guid, token):
 
 def main():
     try:
-        workdir = ask("Working directory", "development")
+        workdir = choose("Working directory", SERVER_PROJDIRS)
         server = choose("Server address", SERVER_ADDRESSES)
         guid = choose("Server GUID", SERVER_GUIDS)
         user = ask("User name", "Steinbach")
